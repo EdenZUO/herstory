@@ -1368,6 +1368,170 @@ body.in-cinema{overflow:hidden}
 }
 
 </style>
+<style id="lettering">
+/* 字体子集与五城旅记配套，版权说明见 font-licenses 或发布包内的 fonts/OFL.txt。 */
+@font-face{font-family:LettersCity;src:url("fonts/city.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Ma Shan Zheng";src:url("fonts/mountain.woff2") format("woff2");unicode-range:U+9EC4,U+5C71;font-display:swap}
+@font-face{font-family:LettersSign;src:url("fonts/signature.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersChapter;src:url("fonts/chapters.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersText;src:url("fonts/text.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersCard;src:url("fonts/cards.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersCardInk;src:url("fonts/cards-ink.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersCardRound;src:url("fonts/cards-round.woff2") format("woff2");font-display:swap}
+@font-face{font-family:LettersCardBrush;src:url("fonts/cards-brush.woff2") format("woff2");font-display:swap}
+
+/* 封面和进入该城市时的题字。保持原有响应式字号、取景和交互区域。 */
+.cover-title, .veil-title b {
+  font-family:LettersCity,LettersChapter,"STXingkai","STKaiti","KaiTi",var(--serif);
+  font-weight:400;
+}
+/* 马善政字库只匹配黄、山。进入其余城市时沿用原来的题字。 */
+.scene[aria-label="黄山封面"] .cover-title, .veil-title b {
+  font-family:"Ma Shan Zheng",LettersCity,LettersChapter,"STXingkai","STKaiti","KaiTi",var(--serif);
+}
+.veil-title b {letter-spacing:.09em;margin-right:-.09em}
+.cover-title {
+  height:1.15em;
+  display:flex;
+  align-items:center;
+  letter-spacing:0;
+  margin-left:-.08em;
+  text-shadow:0 .02em .1em #0b1d2d42;
+}
+.cover-title > span {font-size:1.15em;line-height:1;position:relative;top:.055em}
+.cover-title > span + span {margin-left:-.055em;top:.026em}
+.scene[aria-label="天津封面"] .cover-title > span + span {margin-left:-.102em}
+.scene[aria-label="黄山封面"] .cover-title > span {font-size:1.08em;top:.035em}
+.scene[aria-label="黄山封面"] .cover-title > span + span {margin-left:-.025em}
+.scene[aria-label="大连封面"] .cover-title > span + span {top:-.01em}
+.scene:is([aria-label="重庆封面"],[aria-label="青岛封面"]) .cover-title > span {
+  font-size:1.06em;
+  transform:skewX(-5deg) rotate(-2deg);
+}
+.scene:is([aria-label="重庆封面"],[aria-label="青岛封面"]) .cover-title > span + span {
+  margin-left:-.035em;
+  top:0;
+}
+
+/* 金色签名收在题字右下方，青岛沿用手绘路径。 */
+.cover-title .signature {
+  left:1.91em;
+  bottom:-.025em;
+  width:1.55em;
+  transform:rotate(-10deg);
+  filter:drop-shadow(0 1px 3px #14283959);
+}
+.cover-title .letters text {
+  font:152px LettersSign,"Freestyle Script","Snell Roundhand",cursive;
+  letter-spacing:normal;
+}
+.scene[aria-label="大连封面"] .signature {left:2.01em;width:1.46em}
+.scene[aria-label="重庆封面"] .signature {left:2.035em;width:1.7em}
+.scene[aria-label="天津封面"] .signature {left:1.89em;width:1.42em}
+.scene[aria-label="黄山封面"] .signature {left:2.045em;width:1.67em;bottom:-.05em}
+.hero-copy .caption, .intro > p {
+  font-family:LettersText,"Kaiti SC","STKaiti","KaiTi",var(--serif);
+  font-weight:400;
+  line-break:strict;
+}
+.hero-copy .caption {
+  font-size:clamp(16px,1.39vw,26px);
+  letter-spacing:.085em;
+  line-height:1.6;
+  text-shadow:0 1px 5px #071f32a3,0 2px 14px #10263960;
+}
+
+/* 少数近景照片留出人脸所在的空白。只跟随当前帧，不改变轮播索引或取景。 */
+@media(min-aspect-ratio:6/5) {
+  .wide .scene.right:has(.slide.current img[data-photo="517"]) .hero-copy {left:6%}
+  .wide .scene.right:has(.slide.current img:is([data-photo="802"],[data-photo="803"],[data-photo="804"])) .hero-copy {left:57%}
+  .wide .scene:has(.slide.current img[data-photo="709"]) .hero-copy {left:5%}
+}
+@media(max-aspect-ratio:1/1) {
+  .wide .scene:has(.slide.current img:is([data-photo="516"],[data-photo="602"],[data-photo="605"],[data-photo="806"])) .hero-copy > :not(.read) {
+    translate:0 calc(84px - 48svh);
+  }
+  .wide .scene:has(.slide.current img[data-photo="803"]) .signature {
+    left:1.32em;bottom:-.32em;width:1.28em;transform:rotate(-5deg)
+  }
+  .wide .scene:has(.slide.current img[data-photo="803"]) .caption-box {margin-top:max(26px,4.2svh)}
+  .wide .scene:has(.slide.current img[data-photo="803"]) .eyebrow {gap:.62em;letter-spacing:.07em;font-size:clamp(8px,2.05vw,10px)}
+  .wide .scene:has(.slide.current img[data-photo="803"]) .eyebrow .line {width:1.2em}
+}
+
+/* 只选中章节引言，不影响题注、页边备注和编辑器。 */
+.intro > h2 {
+  font-family:LettersChapter,"STKaiti","KaiTi",var(--serif);
+  font-weight:400;
+  line-height:1.4;
+  letter-spacing:.027em;
+  margin:.51em 0 .48em -.025em;
+  text-wrap:balance;
+}
+.intro > p {
+  font-size:clamp(16px,1.26vw,23px);
+  line-height:2.08;
+  letter-spacing:.035em;
+  text-wrap:balance;
+}
+.closing .intro > :is(h2,p) {text-shadow:0 1px 9px #14202b66}
+
+/* 以照片编号保存分组。五城各自打乱，避免相邻相纸重复。每个字库只含本组文字。
+   默认使用悠哉，下列三组依次用文楷、小赖、马善政。 */
+.turn-photo {--card-script:LettersCard}
+.turn-photo:is(
+  [data-photo="502"],[data-photo="509"],[data-photo="514"],[data-photo="518"],[data-photo="602"],
+  [data-photo="607"],[data-photo="612"],[data-photo="615"],[data-photo="701"],[data-photo="707"],
+  [data-photo="713"],[data-photo="804"],[data-photo="806"],[data-photo="4177"],[data-photo="4258"],
+  [data-photo="4321"],[data-photo="4356"],[data-photo="4409"],[data-photo="4460"]
+) {--card-script:LettersCardInk}
+.turn-photo:is(
+  [data-photo="501"],[data-photo="505"],[data-photo="508"],[data-photo="510"],[data-photo="516"],
+  [data-photo="603"],[data-photo="606"],[data-photo="610"],[data-photo="613"],[data-photo="702"],
+  [data-photo="708"],[data-photo="712"],[data-photo="801"],[data-photo="803"],[data-photo="4145"],
+  [data-photo="4216"],[data-photo="4285"],[data-photo="4375"],[data-photo="4504"]
+) {--card-script:LettersCardRound}
+.turn-photo:is(
+  [data-photo="503"],[data-photo="507"],[data-photo="513"],[data-photo="517"],[data-photo="520"],
+  [data-photo="601"],[data-photo="609"],[data-photo="614"],[data-photo="704"],[data-photo="706"],
+  [data-photo="709"],[data-photo="711"],[data-photo="802"],[data-photo="808"],[data-photo="4178"],
+  [data-photo="4243"],[data-photo="4263"],[data-photo="4354"],[data-photo="4482"]
+) {--card-script:LettersCardBrush}
+.photo-back :is(.verse,.sent-from,.postal-seal text) {
+  font-family:var(--card-script),"Kaiti SC","STKaiti","KaiTi",var(--serif);
+}
+.photo-back .verse {letter-spacing:.04em;line-height:1.75}
+.photo-back .sent-from {letter-spacing:.085em}
+/* 九个字母的地名略收窄，避开邮戳左侧波纹和圆框。 */
+:is([data-city="huangshan"],[data-city="chongqing"]) .photo-back .postal-seal text {
+  transform:scaleX(.82)
+}
+@container (max-width:310px) {
+  .photo-back .verse {
+    width:94%;font-size:clamp(12px,7.55cqw,15px);
+    letter-spacing:.01em;line-height:1.6;
+  }
+  .turn-photo[data-photo="601"] .verse {width:95%;font-size:clamp(13px,5.8cqw,15px);letter-spacing:0}
+}
+@container (max-width:156px) {
+  .photo-back .verse {width:96%;letter-spacing:-.02em}
+}
+@container (max-height:145px) {
+  .photo-back .verse {font-size:clamp(12px,6.1cqw,15px);line-height:1.5}
+}
+@media(max-width:800px),(max-aspect-ratio:1/1) {
+  .hero-copy .caption {font-size:clamp(15px,1.95svh,19px);letter-spacing:.06em}
+  .wide .hero-copy .caption {font-size:clamp(15px,4.25vw,21px)}
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:560px) {
+  .intro > h2 {font-size:clamp(30px,8.55vw,43px);margin-block:.4em .38em}
+  .intro > p {font-size:clamp(15px,4.1vw,18px);line-height:1.95;letter-spacing:.024em}
+}
+@media(max-height:515px) and (orientation:landscape) {
+  .hero-copy .caption,.wide .hero-copy .caption {font-size:clamp(13px,3.65vh,16px);letter-spacing:.045em}
+}
+</style>
+<!-- 字体版权与许可见 fonts/OFL.txt -->
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
