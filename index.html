@@ -2023,6 +2023,98 @@ main[data-stock] .day+.day,.closing-spreads{border-top-style:dashed;border-color
 }
 
 </style>
+<style id="round-navigation">
+/* 旅记与封面导航。按钮保持原来的链接、文字和切换行为。 */
+#journey .day-nav, #home .links{
+  gap:clamp(12px,1vw,20px);
+  --pill-height:40px;
+  --pill-pad:clamp(18px,1.4vw,26px);
+}
+#journey .day-nav a, #home .links button{
+  flex:none; justify-content:center; white-space:nowrap;
+  height:var(--pill-height); padding:0 var(--pill-pad);
+  border-radius:999px; border:1px solid var(--rim);
+  color:var(--label); background-color:var(--fill);
+  line-height:1.2; letter-spacing:.055em; text-shadow:none;
+  transition:background-color .23s ease,border-color .23s ease,color .23s ease,
+             box-shadow .23s ease,transform .18s var(--ease);
+}
+/* 原先的下划线改为透明点击区，不挤占窄屏空间。 */
+#journey .day-nav a::after, #home .links button::after{
+  inset:50% 0 auto; width:auto; height:max(100%,44px); transform:translateY(-50%);
+  background:none;transition:none;
+}
+#journey .day-nav{
+  --stamp:color-mix(in srgb,var(--print-ink) 78%,var(--ink));
+  --label:var(--stamp);
+  --rim:color-mix(in srgb,var(--stamp) 59%,transparent);
+  --fill:#fffcf232;
+}
+#journey .day-nav a.active{
+  --label:#fffdf6; --fill:var(--stamp); --rim:var(--stamp);
+  box-shadow:0 2px 5px #392b1717;
+}
+#home .links{
+  --label:#fffefb; --rim:#fffdf2b8; --fill:rgb(23 31 43 / 46%);
+  --light:#fffaf0; --dark:var(--ink);
+}
+#home .links button{
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:0 1px 4px #10213a12;
+  text-shadow:0 1px 4px #16213750;
+}
+#home:is(.map-open,.map-departing) .links{
+  --label:var(--ink); --rim:#28455399; --fill:#fffbf1ba;
+  --light:var(--ink); --dark:#fffdf5;
+}
+#home:is(.map-open,.map-departing) .links button{color:var(--label);text-shadow:none}
+@media (hover:hover) and (pointer:fine){
+  #journey .day-nav a:not(.active):hover{
+    --fill:color-mix(in srgb,var(--stamp) 9%,transparent); --rim:var(--stamp);
+  }
+  #home .links button:hover{
+    --label:var(--dark); --fill:var(--light); --rim:var(--light);
+    text-shadow:none;
+  }
+}
+#journey .day-nav a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+#home .links button:focus-visible{outline:2px solid var(--label);outline-offset:3px}
+#journey .day-nav a:active, #home .links button:active{transform:scale(.965)}
+@media (max-width:1100px){
+  #journey .day-nav, #home .links{--pill-pad:14px; --pill-height:38px; gap:10px}
+}
+@media (max-width:800px){
+  #journey .day-nav, #home .links{--pill-pad:12px; --pill-height:36px; gap:8px}
+}
+@media (max-width:730px){
+  #journey .day-nav{--pill-pad:0px}
+  #journey .day-nav a{min-width:clamp(56px,11vw,72px)}
+}
+@media (max-width:560px){
+  #home .links{--pill-pad:clamp(7px,calc(7vw - 20px),12px);gap:6px}
+  #home .links button{letter-spacing:0}
+}
+@media (max-width:460px){
+  #journey .day-nav{gap:clamp(5px,1.8vw,8px);--pill-height:34px}
+  #journey .day-nav a{min-width:clamp(34px,11vw,50px)}
+  #home .headline{padding-inline:4vw}
+  #home .links{--pill-height:34px}
+  #home #back-national{gap:4px}
+}
+@media (max-width:370px){
+  #journey .diary-nav{padding-inline:4vw}
+}
+@media (max-width:350px){
+  #home .links{--pill-pad:clamp(4px,calc(8vw - 20px),7px);gap:5px}
+  #journey .day-nav{--pill-height:32px;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  #journey .day-nav a, #home .links button{transition:none;transform:none}
+}
+@media (forced-colors:active){
+  #journey .day-nav a.active{outline:2px solid Highlight;outline-offset:-4px}
+}
+</style>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -3785,7 +3877,13 @@ function scrollFrame(){
   const cut=innerHeight*.36;
   let active=0;
   chapters.forEach((chapter,i)=>{if(chapter.getBoundingClientRect().top<=cut)active=i});
-  days.forEach((a,i)=>a.classList.toggle('active',active===i));
+  days.forEach((a,i)=>{
+    const selected=i===active;
+    if(a.classList.contains('active')===selected)return;
+    a.classList.toggle('active',selected);
+    if(selected)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
   if(!reduce.matches && scrollY<cover.offsetHeight+60){
     stage.style.transform='translate3d(0,'+Math.max(0,scrollY)*.12+'px,0)';
   }
