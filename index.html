@@ -134,13 +134,6 @@ figcaption time{white-space:nowrap;font:13px var(--sans);color:#677985;letter-sp
 .duo{grid-template-columns:1fr 1fr;gap:4.5%;align-items:start}
 .duo figure:last-child{margin-top:16%}
 .duo.last{margin-top:clamp(18px,3vw,60px)}
-.closing{isolation:isolate;position:relative;min-height:calc(100svh - var(--bar));display:flex;align-items:center;justify-content:flex-end;padding:110px 10vw;color:white;background:#5e4034;overflow:hidden}
-.closing .final-bg,.closing .photo-front:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.closing .final-bg{object-fit:cover;object-position:43% 56%}
-.closing .photo-front:before{content:"";background:linear-gradient(90deg,transparent 27%,#2014100d 40%,#241612aa);z-index:-1}
-.closing .intro{width:32vw}
-.closing .read{animation:none}
-.closing .read svg{width:17px}
 
 
 .colophon{display:flex;align-items:center;justify-content:space-between;padding:36px var(--gutter);font:italic 17px var(--roman);letter-spacing:.07em}
@@ -206,7 +199,6 @@ dialog[open]{animation:appear .38s var(--ease)}
   .spread.reverse{grid-template-columns:59% 36%}
   .duo{grid-template-columns:1fr 1fr}
   .sheet{grid-template-columns:repeat(3,1fr)}
-  .closing .intro{width:38vw}
   .viewer .prev{left:2vw}.viewer .next{right:2vw}
 }
 @media(max-width:800px){
@@ -255,12 +247,7 @@ dialog[open]{animation:appear .38s var(--ease)}
   .pair.reverse .portrait{align-self:flex-end}
   figcaption{font-size:13px;margin-top:10px}
   figcaption time{font-size:11px}
-  .closing{padding:clamp(45px,7svh,88px) var(--rail) 32px;align-items:stretch;justify-content:flex-start;min-height:max(620px,86svh)}
-  .closing .intro{width:100%;display:flex;flex-direction:column;align-items:flex-start}
-  .closing .photo-front:before{background:linear-gradient(180deg,#2616268f,#39202463 27%,transparent 54%,#20121c60)}
-  .closing .final-bg{object-position:39% 50%}
 
-  .closing .intro .read{margin-top:auto}
   .colophon{font-size:14px;padding:26px var(--rail)}
   .colophon a{font-size:12px}
   .colophon .waves{display:none}
@@ -408,12 +395,6 @@ dialog[open]{animation:appear .38s var(--ease)}
 @media(max-width:359px){
  .pin.dalian b{top:-15px;left:50%;transform:translate(-50%,-50%)}
 }
-@media(min-width:801px){
- .closing .photo-front:before{background:linear-gradient(90deg,transparent 20%,#21180f26 38%,#171b21ad)}
- .closing[data-city="chongqing"] .final-bg{object-position:50% 36%}
- .closing[data-city="chongqing"],.closing[data-city="dalian"]{justify-content:flex-start}
- .closing:is([data-city="chongqing"],[data-city="dalian"]):before{transform:scaleX(-1)}
-}
 @media(max-aspect-ratio:6/5){
  .wide .hero-copy{top:auto;bottom:18%;left:7%;transform:none}
  .wide .cover-title{font-size:min(16vw,12vh)}
@@ -482,7 +463,6 @@ dialog[open]{animation:appear .38s var(--ease)}
  .compass{width:30px;bottom:21%;right:9%}
  .sea-words{font-size:40px}
  .bohai{display:none}
- .closing:not([data-city="qingdao"]) .final-bg{object-position:var(--end-x) 50%}
 }
 @media(max-width:370px){.cover:not(.wide) .hero-copy .read{top:-11px}.hero-copy .eyebrow{font-size:8px}.diary-tools{gap:4px}.day-nav{gap:3vw}}
 @media(max-height:515px) and (orientation:landscape){
@@ -629,8 +609,6 @@ body.travelling{overflow:hidden}
 .spread.single:has(.portrait){max-width:min(47%,530px)}
 .closing-spreads{border-top:1px solid #233c4e29}
 .closing-spreads .intro{margin-bottom:clamp(24px,4vw,66px)}
-.closing .ending-actions{position:absolute;bottom:5%;right:var(--gutter)}
-.ending-actions .read{margin:0}
 @media(min-aspect-ratio:2/1){
   .portrait-scene .portrait{width:95%;transform:translateX(16vw);object-position:56% 41%}
   .nation-map{left:4.5%}
@@ -660,7 +638,6 @@ body.travelling{overflow:hidden}
  .wide .previews:has(:nth-child(10)) .preview{aspect-ratio:.9;min-height:24px}
  .spread.single{max-width:100%}
  .spread.single:has(.portrait){max-width:min(85%,480px)}
- .closing .ending-actions{left:var(--gutter);right:auto}
 }
 @media(max-width:355px){
  .headline .brand svg{display:none}
@@ -1119,17 +1096,9 @@ body.in-cinema{overflow:hidden}
 .print .write-note:is(:hover,:focus-visible){color:#9a4b2c}
 .write-note:hover .icon{transform:translateY(-2px) rotate(-12deg)}
 .duo .photo-mount:last-child{margin-top:13%}
-.end-photo-tools{
-  position:absolute;bottom:5%;left:var(--gutter);display:flex;gap:24px;align-items:center;
-  text-shadow:0 1px 6px #0d172cb8;
-}
-.end-photo-tools .write-note{position:static;color:white;background:#10283855;backdrop-filter:blur(8px);border:1px solid #ffffff89}
 @media(max-width:1050px){
   .print figcaption{font-size:19px;gap:6px;padding-left:2px}
   .write-note{font-size:12px;gap:5px;padding:0 2px}
-}
-@media(max-width:800px),(max-aspect-ratio:1/1){
-  .end-photo-tools{left:auto;right:var(--gutter);bottom:5%;gap:16px}
 }
 @media(max-width:700px) and (orientation:portrait),(max-width:560px){
   .duo .photo-mount:last-child{margin:0}
@@ -1140,12 +1109,7 @@ body.in-cinema{overflow:hidden}
   .duo .photo-mount.portrait:last-child{align-self:flex-end}
   .print figcaption{font-size:clamp(17px,4.8vw,21px)}
   .print .write-note{min-height:38px}
-  .end-photo-tools{bottom:32px;flex-direction:column;gap:1px;align-items:flex-end}
 }
-@media(max-width:800px) and (min-width:561px) and (orientation:landscape){
-  .end-photo-tools{flex-direction:column;gap:2px;align-items:flex-end}
-}
-
 /* 备注不压住图像或图注。文字可换行，两端相反的备注也能各自留出空间。 */
 [data-font=kai]{font-family:"Kaiti SC","STKaiti","KaiTi","DFKai-SB","BiauKai",var(--serif)}
 [data-font=song]{font-family:var(--serif)}
@@ -1157,7 +1121,6 @@ body.in-cinema{overflow:hidden}
 }
 .notes-top:not(:empty){padding-bottom:calc(var(--lip) + 9px)}
 .notes-bottom:not(:empty){padding-top:calc(var(--lip) + 9px)}
-.chapter>.notes-edge:not(:empty){padding:24px var(--rail)}
 .margin-note{
   display:flex;align-items:flex-start;gap:8px;max-width:100%;padding:4px 0;
   font-size:clamp(18px,1.45vw,26px);line-height:1.55;letter-spacing:.04em;
@@ -1372,33 +1335,6 @@ body.in-cinema{overflow:hidden}
   background:linear-gradient(90deg,#958d7e 0%,#d1caba 3%,#fefdfa 13%,#fffffb 22%,#fffffe5e 44%,#7068500b 78%,transparent);
 }
 .turn-photo[aria-pressed=true] .fold-paper{background:linear-gradient(140deg,#f7f3ec,#e8e2d4)}
-/* 通栏尾图的构图和照片墙入口保留，文字不会挡住背面。 */
-.closing .turn-photo{position:absolute;inset:0;height:100%;z-index:0;box-shadow:none}
-.closing .photo-front{height:100%}
-.closing .final-bg{height:100%;width:100%}
-.closing .intro,.closing .ending-actions,.end-photo-tools{z-index:1;pointer-events:none}
-.closing .read,.end-photo-tools button{pointer-events:auto}
-.closing .intro>:not(.read){transition:opacity .22s}
-.closing:has(.turning,.turn-photo[aria-pressed=true]) .intro>:not(.read){opacity:0;visibility:hidden}
-.closing:has(.turn-photo[aria-pressed=true]) .read,
-.closing:has(.turn-photo[aria-pressed=true]) .write-note{
-  color:var(--ink);background:#fffdf7a8;border:1px solid #28445755
-}
-.closing:has(.turn-photo[aria-pressed=true]) .intro .read{
-  position:absolute;bottom:5%;right:var(--gutter);margin:0
-}
-.closing .sent-from{left:50%;bottom:20%;transform:translateX(-50%);white-space:nowrap}
-.closing .postal-seal{right:7%;top:8%}
-.closing .turn-photo .turn-tip{right:50%;transform:translate(50%,0)!important;bottom:10%;white-space:nowrap}
-@media(max-width:800px),(max-aspect-ratio:1/1){
-  .closing:has(.turn-photo[aria-pressed=true]) .intro .read{right:auto;left:var(--gutter)}
-  .closing .turn-photo .turn-tip{bottom:12%}
-}
-@media(max-height:530px) and (orientation:landscape){
-  .closing .turn-photo .turn-tip{bottom:22%}
-  .closing .sent-from{bottom:12%}
-}
-
 </style>
 <style id="lettering">
 /* 字体子集与五城旅记配套，版权说明见 font-licenses 或发布包内的 fonts/OFL.txt。 */
@@ -1506,7 +1442,6 @@ body.in-cinema{overflow:hidden}
   letter-spacing:.035em;
   text-wrap:balance;
 }
-.closing .intro > :is(h2,p) {text-shadow:0 1px 9px #14202b66}
 
 /* 以照片编号保存分组。五城各自打乱，避免相邻相纸重复。每个字库只含本组文字。
    默认使用悠哉，下列三组依次用文楷、小赖、马善政。 */
@@ -2008,20 +1943,6 @@ main[data-stock] .day+.day,.closing-spreads{border-top-style:dashed;border-color
   .photo-back .memo .postal-seal{width:min(24cqw,28cqh);top:3%}
   .photo-back .memo .sent-from{bottom:4%}
 }
-.closing .photo-back{
-  background-color:var(--sheet);
-  background-image:var(--pulp),var(--watermark),radial-gradient(ellipse at 46% 28%,var(--bloom),transparent 86%);
-  background-size:320px 320px,clamp(185px,20vw,340px) auto,100% 100%;background-repeat:repeat,repeat-y,no-repeat;
-}
-.closing .photo-back .memo{width:min(79%,920px);height:min(69%,620px);transform:translateY(-4%) rotate(var(--memo-angle))}
-.closing .photo-back .memo .sent-from{transform:none}
-@media(max-width:700px) and (orientation:portrait),(max-width:560px){
-  .closing .photo-back .memo{width:86%;height:min(68%,108vw)}
-}
-@media(max-height:530px) and (orientation:landscape){
-  .closing .photo-back .memo{height:65%;transform:translateY(-12%) rotate(var(--memo-angle))}
-}
-
 </style>
 <style id="round-navigation">
 /* 旅记与封面导航。按钮保持原来的链接、文字和切换行为。 */
@@ -2114,6 +2035,317 @@ main[data-stock] .day+.day,.closing-spreads{border-top-style:dashed;border-color
 @media (forced-colors:active){
   #journey .day-nav a.active{outline:2px solid Highlight;outline-offset:-4px}
 }
+</style>
+<style id="album-end-style">
+/* 末页的照片仍是原来的翻页相纸。木框和钉子留在图像及题字之外。 */
+.chapter:last-child .closing-spreads{padding-bottom:0}
+.closing-spreads .intro:last-child{margin-bottom:0}
+.album-end{
+  --rail-size:clamp(12px,1.48vw,32px);
+  --mat-size:clamp(9px,1.22vw,28px);
+  --exposure:min(75vw,calc(75svh * var(--ratio)));
+  position:relative;isolation:isolate;
+  width:min(92%,calc(var(--exposure) + 2 * (var(--wood) + var(--mat))));
+  margin:clamp(68px,7.35vw,150px) auto 0;
+}
+.closing-spreads:has(>.intro:only-child)+.album-end{margin-top:clamp(41px,4.3vw,88px)}
+.album-end .photo-mount{position:relative;z-index:1}
+#chapters .album-end .print{
+  --rim:var(--mat);
+  transform:rotate(-.48deg);
+  padding:calc(var(--mat) + var(--wood)) calc(var(--mat) + var(--wood)) var(--wood);
+  border-radius:2px;background:#754428;
+  box-shadow:0 0 0 .65px #55341dc9,.5px 2px 0 #754126,1px 3.5px 0 #512d1b,
+    1px 5px 3px -1px #2c160b75,3px 9px 7px -3px #39271855,7px 21px 21px -9px #39251652,14px 40px 38px -19px #3d2d1e40;
+}
+#chapters .album-end .print-stock{
+  inset:calc(var(--wood) - 1px);border-radius:0;
+  box-shadow:inset 0 0 0 1px #4a2b18c2,inset 1px 2px 3px #55371c8c,inset 3px 6px 10px -2px #3b24163d;
+}
+.album-end .print figcaption{padding-block:calc(var(--mat) * .55) calc(var(--mat) * .7)}
+.album-end .print figcaption .ink-finish{display:block;max-width:16%}
+.album-end .print figcaption>span{line-height:1.46}
+.album-end .print figcaption .write-note{margin-right:-3px}
+.album-end .print .turn-photo:focus-visible{outline-offset:2px}
+.album-end .notes-top:not(:empty){padding-bottom:clamp(20px,2vw,40px)}
+.album-end .notes-bottom:not(:empty){padding-top:clamp(20px,2.4vw,45px)}
+.album-end .end-sprig{width:clamp(93px,11.5vw,232px);bottom:7%;right:0;transform:translateX(79%) rotate(13deg)}
+.album-end .end-stamp{width:clamp(54px,6.35vw,119px);left:0;top:16%;transform:translateX(-124%) rotate(-13deg);filter:drop-shadow(1.4px 2px 1.3px #49382459)}
+.album-end .end-trail{width:min(9vw,184px);top:55%;left:0;transform:translateX(-112%) rotate(-32deg);opacity:.65}
+.last-gallery{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--print-ink);padding:clamp(38px,3.85vw,78px) 0 clamp(23px,2.7vw,58px)}
+.last-gallery:before,.last-gallery:after{content:"";height:1px;width:clamp(23px,6.5vw,130px);background:linear-gradient(90deg,transparent,currentColor);opacity:.53}
+.last-gallery:after{transform:scaleX(-1)}
+.last-gallery button{min-height:44px;padding:6px;gap:11px;font-size:14px;letter-spacing:.09em}
+.last-gallery svg{width:17px}
+.last-gallery button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.4em}
+@media(min-height:555px) and (orientation:landscape){
+  .album-end{
+    --room:calc(100svh - var(--bar) - var(--hang) - 2 * var(--wood) - 2.25 * var(--mat) - 92px);
+    --exposure:min(75vw,calc(min(75svh,var(--room)) * var(--ratio)));
+  }
+}
+@media(max-width:900px),(max-height:554px){
+  .album-end{--rail-size:clamp(10px,2.45vmin,14px);--mat-size:clamp(8px,2.15vmin,14px)}
+  .album-end .print figcaption .ink-finish{display:none}
+  .album-end .end-sprig{width:13vw;transform:translateX(63%) rotate(14deg)}
+  .album-end .end-trail{display:none}
+  .album-end .end-stamp{width:7vw;transform:translateX(-99%) rotate(-12deg)}
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:560px){
+  .album-end{margin-top:80px;--rail-size:clamp(10px,3vw,15px);--mat-size:clamp(8px,2.5vw,12px)}
+  .album-end .end-stamp{width:clamp(38px,10vw,52px);left:4%;top:-11px;transform:translateY(-65%) rotate(-13deg)}
+  .album-end .end-sprig{width:clamp(78px,21vw,119px);bottom:0;right:-1%;transform:translateY(48%) rotate(44deg)}
+  .closing-spreads:has(>.intro:only-child)+.album-end{margin-top:54px}
+  .album-end .print figcaption{font-size:clamp(15px,4.45vw,21px);gap:3px;padding-block:4px 5px}
+  .album-end .print figcaption .write-note{margin-right:-5px}
+  .last-gallery{padding:30px 0 15px;gap:12px}
+  .last-gallery button{font-size:13px}
+}
+@media(max-width:365px){
+  .album-end .print figcaption{font-size:clamp(14px,4.52vw,16px);letter-spacing:.018em;padding-left:1px}
+  .album-end .print figcaption>span{text-wrap:balance}
+  .colophon[data-stock]{padding-inline:5.7vw;font-size:12.5px;letter-spacing:.035em;gap:12px}
+  .colophon[data-stock] a{white-space:nowrap;gap:5px;letter-spacing:.03em}
+}
+@media(max-height:554px) and (orientation:landscape){
+  .album-end{
+    --rail-size:clamp(8px,2.5svh,13px);--mat-size:clamp(7px,2svh,11px);
+    --room:calc(100svh - var(--bar) - var(--hang) - 2 * var(--wood) - 2.25 * var(--mat) - 73px);
+    --exposure:min(75vw,calc(max(174px,var(--room)) * var(--ratio)));
+  }
+  .album-end:has(.portrait){--exposure:max(143px,calc(var(--room) * var(--ratio)))}
+  .album-end .print figcaption{gap:3px;font-size:15px;letter-spacing:.015em;padding-left:1px}
+  .album-end .portrait figcaption{font-size:14px;text-wrap:balance}
+  .album-end .print figcaption .ink-finish{display:none}
+  .album-end .end-stamp{width:clamp(36px,14svh,72px);transform:translateX(-122%) rotate(-13deg)}
+  .album-end .end-sprig{width:clamp(61px,23svh,117px)}
+}
+@media(max-width:700px){
+  .album-end:has(.notes-bottom:not(:empty)) .end-sprig{display:none}
+}
+/* 不同的木料、截面、拼法和五金。横料和竖料各自包含两根独立的纹样。 */
+.album-end{
+  --hang:0px;--lift:clamp(3px,.35vw,7px);--trim:1;--inlay:1;
+  --tilt:-.48deg;--edge-dark:#5c351c;--endgrain:#996437;--height:1;
+  --depth:calc(var(--lift)*var(--height));
+}
+.chapter .album-end{
+  --wood:calc(var(--rail-size) * var(--trim));
+  --mat:calc(var(--mat-size) * var(--inlay));
+}
+.chapter[data-city=dalian] .album-end{--trim:1.18;--inlay:1.02;--height:1.04}
+.chapter[data-city=chongqing] .album-end{
+  --trim:1.39;--inlay:.92;--tilt:.63deg;--edge-dark:#26170d;--endgrain:#493021;--height:1.42;
+}
+.chapter[data-city=tianjin] .album-end{
+  --trim:1.56;--inlay:1;--tilt:-.16deg;--edge-dark: #74404a;--endgrain:#b56c7b;--height:1.11;
+}
+.chapter[data-city=huangshan] .album-end{
+  --trim:.79;--inlay:1.54;--tilt:0deg;--edge-dark:#201711;--endgrain:#362a20;--height:.85;
+}
+.chapter[data-city=qingdao] .album-end{
+  --trim:1.24;--inlay:1;--tilt:1.04deg;--edge-dark:#594f3f;--endgrain:#7c8379;
+  --hang:clamp(36px,5.1vw,94px);--height:1.23;
+}
+#chapters .album-end .print{
+  transform:rotate(var(--tilt));border-radius:1.6px;
+  background-color:var(--edge-dark);
+  box-shadow:0 0 0 .5px var(--edge-dark),
+    .45px 1px 0 var(--endgrain),.8px calc(var(--depth)*.66) 0 var(--endgrain),
+    1px var(--depth) 0 var(--edge-dark),
+    1.4px calc(var(--depth) + 2px) 2px -1px #28190b80,3px calc(var(--depth) + 7px) 8px -4px #34200f61,
+    7px 22px 23px -10px #3f2c1954,16px 42px 43px -20px #33231538;
+}
+#chapters .album-end .print-stock{
+  inset:calc(var(--wood) - .7px);background-color:var(--base);
+  box-shadow:inset 0 0 0 1px #2711019c,inset 1px 2px 3px #351b068c,
+    inset calc(var(--depth)*.75) calc(var(--depth)*1.3) calc(1.5 * var(--depth)) -1px #2d1a0e42;
+}
+.album-end .wood-frame{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
+.wood-frame>i,.wood-frame .metal,.frame-cord{position:absolute;display:block}
+.wood-frame .grain-west,.wood-frame .grain-east{
+  inset-block:0;width:var(--wood);background-image:var(--along);background-size:200% 100%;
+}
+.wood-frame .grain-west{left:0}
+.wood-frame .grain-east{right:0;background-position:right top;transform:scaleX(-1)}
+.wood-frame .grain-north,.wood-frame .grain-south{
+  inset-inline:0;height:var(--wood);
+  background-image:var(--across);background-size:100% 200%;
+}
+.wood-frame .grain-north{top:0}
+.wood-frame .grain-south{bottom:0;transform:scaleY(-1);background-position:left bottom}
+.wood-frame:is(.oak,.casement,.pine) :is(.grain-north,.grain-south){
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--wood)) 100%,var(--wood) 100%);
+}
+.wood-frame:is(.oak,.casement,.pine) :is(.grain-north,.grain-south):before{
+  content:"";position:absolute;inset:0;
+  --joint:calc(var(--wood) * .7071);
+  --seam:transparent calc(var(--joint) - .5px),#251304c2 var(--joint),#32180499 calc(var(--joint) + .55px),#fff4c855 calc(var(--joint) + 1px),transparent calc(var(--joint) + 1.85px);
+  background:linear-gradient(45deg,var(--seam)),linear-gradient(-45deg,var(--seam));
+}
+/* 手敲铜钉和旧螺钉，反光统一朝向左上方。 */
+.album-end .metal{
+  display:block;position:absolute;z-index:1;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(ellipse at 34% 24%,#fffff1ee,transparent 18%),
+    radial-gradient(circle at 40% 31%,#f3d799 0,#c1985a 39%,#89602c 57%,#462b13 72%,#e8bf79 78%,#4c2c1d 83%);
+  box-shadow:inset 0 .65px .6px #fffbccac,0 0 0 .65px #3e2513db,
+    .75px 1.5px 1.2px #21110ca6,1.6px 2.8px 3px #24150877;
+}
+.metal.slotted:after{
+  content:"";position:absolute;left:9%;width:82%;height:14%;top:43%;transform:rotate(var(--slot,-32deg));
+  background:#372915;border-radius:1px;box-shadow:0 .65px .3px #f7d8a4bc,inset .55px .5px .4px #19130ed9;
+}
+.metal.slotted:nth-child(even){--slot:22deg}
+/* 大连。宽而平的白橡木表面，两头各一枚哑光黄铜钉。 */
+.wood-frame.oak>.metal{width:calc(var(--wood)*.425);top:calc(var(--wood)*.245)}
+.wood-frame.oak>.metal:first-of-type{left:6.4%}
+.wood-frame.oak>.metal:last-of-type{right:6.4%}
+/* 重庆。通长竖料夹横料，发黑的铁皮护角用平头螺钉固定。 */
+.wood-frame.walnut :is(.grain-north,.grain-south){
+  inset-inline:var(--wood);
+  box-shadow:inset 1.4px 0 1px #180b03b0,inset -1.3px 0 1px #1c1006af;
+}
+.wood-frame .corner{
+  --dx:1;--dy:1;position:absolute;display:block;
+  width:var(--brace);height:var(--brace);transform:scale(var(--dx),var(--dy));
+}
+.corner.nw,.corner.ne{top:var(--offset)}
+.corner.sw,.corner.se{bottom:var(--offset);--dy:-1}
+.corner.nw,.corner.sw{left:var(--offset)}
+.corner.ne,.corner.se{right:var(--offset);--dx:-1}
+.wood-frame.walnut .corner{
+  --offset:calc(var(--wood)*.155);--brace:calc(var(--wood)*1.95);
+  filter:drop-shadow(.35px .7px .45px #070503b0);
+}
+.wood-frame.walnut .corner:before{
+  content:"";position:absolute;inset:0;
+  clip-path:polygon(0 3%,3% 0,94% 0,100% 6%,100% 29%,94% 35%,41% 35%,35% 41%,35% 94%,29% 100%,6% 100%,0 94%);
+  background-image:var(--pulp),linear-gradient(133deg,#5a5142,#372e28 26%,#5a5142 48%,#332925 70%,#413830);
+  background-size:100px 100px,100% 100%;box-shadow:inset 0 0 0 .8px #c5a87999,inset 0 0 4px #17140dec;
+}
+.wood-frame .corner .metal{
+  width:17%;transform:scale(var(--dx),var(--dy));left:9%;top:9%;
+  background:linear-gradient(140deg,#fff4cd,#b3a790 28%,#756f61 67%,#36332e);
+  box-shadow:inset 0 .4px .5px #fffcdeaa,0 0 0 .75px #16140ec2,.6px 1px .9px #120f0ad9;
+}
+.wood-frame .corner .metal:nth-child(2){left:72%}
+.wood-frame .corner .metal:nth-child(3){top:72%;--slot:74deg}
+.wood-frame .corner.ne .metal{--slot:37deg}
+.wood-frame .corner.sw .metal:nth-child(2){--slot:-15deg}
+.wood-frame .corner.se .metal:nth-child(1){--slot:84deg}
+/* 天津。老洋房的蔷薇粉漆木窗，双道压条、上楣和下窗台。两只旧黄铜合页与一把窗执手。 */
+.wood-frame.casement{
+  --bronze:linear-gradient(90deg,#3f2713,#7d5028 13%,#bc9150 26%,#f3d995 37%,#bd9452 50%,#946737 65%,#523416 86%,#ae7b40 97%,#67451f);
+  --ledge:calc(var(--wood)*.36);overflow:visible;border-radius:1px;
+}
+.wood-frame.casement:before,.wood-frame.casement:after{
+  z-index:1;pointer-events:none;
+  content:"";position:absolute;top:calc(-.2 * var(--wood));inset-inline:calc(-.45 * var(--wood));height:var(--ledge);border-radius:1.4px;
+  background:linear-gradient(180deg,#9a536593,#fff5ed93 12%,#ffe8df74 25%,#b5667723 48%,#a04b624a 60%,#7b3c4ea8 79%,#cd8f9c5a 88%,#804753bc),
+    var(--across) 0 40%/100% 520%;
+  box-shadow:inset 1px 0 #ffe1e278,inset -2px 0 #7c43519e,0 1px 0 #783e4ade,1.3px 3.2px 3px #150f0d91;
+}
+.wood-frame.casement:after{
+  inset-inline:calc(-.53 * var(--wood));top:auto;bottom:calc(-.16 * var(--wood));
+  box-shadow:inset .9px 0 #ffe9e184,inset -2px 0 #894754a6,0 1px #ae6a78,0 3px 0 #854955,2px 6px 4px #2c1f1b63;
+}
+.casement :is(.hinge,.window-pull){position:absolute;z-index:2;display:block}
+.casement .hinge{
+  left:calc(var(--wood)*-.085);width:calc(var(--wood)*.24);height:calc(var(--wood)*1.84);border-radius:26% / 6%;
+  background:linear-gradient(#42230980,transparent 7% 31%,#46280d 32%,#ffe4a599 34%,transparent 35% 64%,#341f0b 66%,#f5dda7ad 67%,transparent 70% 91%,#2d1c11bd),var(--bronze);
+  box-shadow:0 0 0 .55px #302113ae,.8px 1.7px 1px #06070587,1.8px 3px 2px #1a120b45;
+}
+.casement .hinge.upper{top:15%}
+.casement .hinge.lower{bottom:15%}
+.casement .hinge:before,.casement .hinge:after{
+  content:"";position:absolute;width:110%;height:13%;left:-5%;border-radius:50%;
+  background:radial-gradient(circle at 34% 22%,#fae6b3,#b88b48 31%,#5b4123 62%,#201308 88%);
+}
+.casement .hinge:before{top:-9%}.casement .hinge:after{bottom:-9%}
+.casement .window-pull{
+  --handle:calc(.39 * var(--wood));
+  right:calc(var(--wood)*.401);top:50%;width:var(--handle);height:calc(2.32 * var(--wood));transform:translateY(-50%);
+  background:linear-gradient(90deg,#6d4724,#c39758 16%,#af7c3f 48%,#846033 87%,#6a4727);
+  border-radius:50% / 10%;box-shadow:inset .8px .65px .8px #f1da9ba8,inset -1.2px -.8px 1px #432811b5,0 0 0 .6px #68393cd6,.7px 1.6px 1px #4a2627bf;
+}
+.casement .window-pull .metal{width:46%;left:27%;box-shadow:0 .4px .6px #26190bc7,inset 0 0 0 .55px #26190bd6}
+.casement .window-pull .metal:first-child{top:4%}
+.casement .window-pull .metal:last-child{bottom:4%}
+.casement .window-pull:before{
+  content:"";position:absolute;top:19%;left:-12%;width:123%;height:21%;border-radius:50%;
+  background:radial-gradient(circle at 32% 25%,#fff0bb,#c79853 31%,#593815 57%,#b98745 76%,#49331a 80%);
+  box-shadow:0 0 0 .6px #33200e,1.2px 2px 2px #140a06ad;
+}
+.casement .window-pull:after{
+  content:"";position:absolute;height:60%;width:69%;top:27%;left:15%;border-radius:45% / 15%;transform:rotate(-5deg);transform-origin:center 10%;
+  background:linear-gradient(180deg,#fff1bd73,transparent 9%,#39240d99 13%,#ffe4a1a6 16%,transparent 19% 71%,#4931148c 75%,#f8e7af91 79%,#794d2133 84%,#251606bd),var(--bronze);
+  box-shadow:inset .7px .6px .5px #f8e5bca6,.8px 1px 1px #20190fd9,2.5px 3px 2.5px #472a1ab3;
+}
+@media(max-width:700px){
+  .casement .window-pull{--handle:calc(.46 * var(--wood));right:calc(.36 * var(--wood))}
+  .casement .hinge{width:calc(.29 * var(--wood))}
+}
+/* 黄山。横枨出头，接合处嵌入齐平榫头，深木色衬着留白。 */
+.album-end .wood-frame.elm{overflow:visible}
+.wood-frame.elm :is(.grain-north,.grain-south){
+  inset-inline:calc(-.72 * var(--wood));
+  border-radius:1px;
+  box-shadow:inset 1px 0 1px #a07d5d82,inset -1.7px 0 1px #23150def,0 1px .5px #1c120dc9;
+}
+.wood-frame.elm .grain-south{box-shadow:0 -2px 0 #20150ffd,1px -4px 3px #3227194d}
+.wood-frame.elm :is(.grain-west,.grain-east){
+  inset-block:var(--wood);
+  box-shadow:inset 0 1px 1.5px #170e07da,inset 0 -1px 1px #0c0705b5;
+}
+.wood-frame.elm .corner{
+  --offset:calc(var(--wood)*.22);--brace:calc(var(--wood)*.56);
+  border-radius:.7px;transform:rotate(45deg);
+  background-image:linear-gradient(135deg,#c79b68bc,#97663fa1 45%,#87552b9c),var(--along);
+  background-size:100% 100%,320% 1700%;
+  box-shadow:inset .8px .75px 1px #170e07cf,inset -.8px -.75px .9px #e6c591a6,0 0 0 .6px #090502d1;
+}
+.wood-frame.elm .corner:before{content:"";position:absolute;inset:30%;background:#3a2316;border-radius:50%;box-shadow:inset 0 .4px .3px #0009,0 .4px .5px #fed5a388}
+/* 青岛。露出底色的松木上挂一根绞麻绳，中心钉投影落在纸面。 */
+.chapter[data-city=qingdao] .album-end .photo-mount{display:flow-root}
+.chapter[data-city=qingdao] .album-end .print{margin-top:var(--hang)}
+.album-end .frame-cord{
+  top:calc(-1 * var(--hang));left:17%;width:66%;height:calc(var(--hang) + .5 * var(--wood));
+  z-index:3;pointer-events:none;--twist:clamp(2.4px,.29vw,5px);
+}
+.frame-cord>svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #442f1766)}
+.frame-cord path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:var(--twist)}
+.frame-cord .strand{stroke:#6c4d2e;stroke-width:calc(var(--twist) + 1px)}
+.frame-cord .flax{stroke:#d8b27c}
+.frame-cord .twist{stroke:#987043;stroke-dasharray:.2 3.5}
+.frame-cord .fibre{stroke:#fae4b3;stroke-width:1;stroke-dasharray:1 3}
+.frame-cord .metal{
+  width:calc(.49 * var(--wood));top:100%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 30% 24%,#ffffed,#b5b5a9 33%,#797d77 54%,#343733 73%,#c0b9ac 78%);
+  box-shadow:0 0 0 .6px #3b3427ed,inset .3px .8px .6px #fffcec80,.8px 1.3px 1.1px #271b11b3,1.3px 3px 3px #301e1566;
+}
+.frame-cord .metal:first-of-type{left:0}
+.frame-cord .metal:last-of-type{left:100%}
+.frame-cord .metal.pivot{
+  left:50%;top:5%;width:clamp(10px,1.22vw,20px);
+  background:radial-gradient(circle at 35% 23%,#fff6dd 0 6%,#cfaf74 17%,#a17c43 39%,#5a3b20 64%,#b7854c 74%);
+  box-shadow:0 0 0 .65px #482e1da1,inset .3px .75px .7px #fffedf8f,1px 2.6px 1px #3a2e21dd,2px 5px 4px #34261796;
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:560px){
+  .chapter[data-city=qingdao] .album-end{margin-top:34px;--hang:44px}
+  .chapter[data-city=qingdao] .end-stamp{left:1%;top:calc(var(--hang) - 10px)}
+  .chapter[data-city=chongqing] .album-end{--trim:1.2}
+  .chapter[data-city=tianjin] .album-end{--trim:1.37}
+  .chapter[data-city=huangshan] .album-end{--inlay:1.35}
+}
+@media(max-height:554px) and (orientation:landscape){
+  .chapter[data-city=qingdao] .album-end{--hang:29px}
+}
+
+.wood-frame.oak{--across:url("images/frames/oak-h.webp");--along:url("images/frames/oak-v.webp")}
+.wood-frame.walnut{--across:url("images/frames/walnut-h.webp");--along:url("images/frames/walnut-v.webp")}
+.wood-frame.casement{--across:url("images/frames/casement-h.webp");--along:url("images/frames/casement-v.webp")}
+.wood-frame.elm{--across:url("images/frames/elm-h.webp");--along:url("images/frames/elm-v.webp")}
+.wood-frame.pine{--across:url("images/frames/pine-h.webp");--along:url("images/frames/pine-v.webp")}
 </style>
 </head>
 <body>
@@ -3928,16 +4160,10 @@ function renderStory(city){
     article.id='part'+part;article.dataset.city=city.key;
     const intro='<div class="intro reveal"><div class="eyebrow">NO. '+two(part)+' <span class="line"></span><time>'+day+'</time></div><h2>'+name+'</h2><p>'+lines+'</p>';
     if(end){
-      const x={qingdao:39,dalian:83,chongqing:54,tianjin:36,huangshan:50}[city.key];
-      const hasSpreads=rest.length>0;
-      const lead=hasSpreads?'<div class="day closing-spreads">'+intro+'</div>'+photoRows(rest)+'</div>':'';
-      const endingIntro=hasSpreads?'<div class="ending-actions">':intro;
-      article.innerHTML=lead+'<div class="closing" data-city="'+city.key+'" style="--end-x:'+x+'%">'+endingIntro+'<button class="read" data-gallery>'+icon('grid')+'看全部 '+photos.length+' 张</button></div></div>';
-      const endPhoto=$('.closing',article);
-      const last=storyPhotos.image(id);
-      last.className='final-bg';
-      endPhoto.prepend(photoLeaves.create(photo,last));
-      marginNotes.mount(endPhoto,photo);
+      const lead='<div class="day closing-spreads">'+intro+'</div>'+photoRows(rest)+'</div>';
+      const last='<div class="album-end" style="--ratio:'+photo.ratio+'">'+photoFrame(id)+'</div>';
+      const all='<div class="last-gallery"><button type="button" data-gallery>'+icon('grid')+'看全部 '+photos.length+' 张</button></div>';
+      article.innerHTML=lead+last+all;
     }else{
       const place=city.name===city.region?city.name:city.region+' · '+city.name;
       article.innerHTML='<div class="spread'+(index===1?' reverse':'')+'">'+intro+'<div class="place">'+icon('pin')+place+'</div></div>'+photoFrame(id)+'</div>'+photoRows(rest);
@@ -4464,29 +4690,19 @@ const marginNotes = (() => {
     bottom.className = 'notes-edge notes-bottom';
     const anchor = {photo,write,top,bottom};
     write.onclick = () => openEditor(anchor);
-    if(picture){
-      const print = document.createElement('figure');
-      print.className = 'print';
-      const index = photo.city.photos.indexOf(photo);
-      const tilts = [1.8,-1.45,-1.85,2.15,-1.2,1.55,-2.25,1.45,-1.6,2.05];
-      print.style.setProperty('--lean',tilts[index%tilts.length]+'deg');
-      print.style.setProperty('--tack-x',[47,54,51,45,53,49][index%6]+'%');
-      print.dataset.tack = ['blue','brass','brass','blue','silver'][index%5];
-      const caption = document.createElement('figcaption');
-      const title = document.createElement('span');
-      title.textContent = photo.title;
-      caption.append(title,write);
-      print.append(picture,caption);
-      mountPoint.append(top,print,bottom);
-    }else{
-      // 章节末的大幅通栏照片保留原构图，字落在照片外侧的纸面上。
-      const tools = document.createElement('div');
-      tools.className = 'end-photo-tools';
-      tools.append(write);
-      mountPoint.append(tools);
-      mountPoint.before(top);
-      mountPoint.after(bottom);
-    }
+    const print = document.createElement('figure');
+    print.className = 'print';
+    const index = photo.city.photos.indexOf(photo);
+    const tilts = [1.8,-1.45,-1.85,2.15,-1.2,1.55,-2.25,1.45,-1.6,2.05];
+    print.style.setProperty('--lean',tilts[index%tilts.length]+'deg');
+    print.style.setProperty('--tack-x',[47,54,51,45,53,49][index%6]+'%');
+    print.dataset.tack = ['blue','brass','brass','blue','silver'][index%5];
+    const caption = document.createElement('figcaption');
+    const title = document.createElement('span');
+    title.textContent = photo.title;
+    caption.append(title,write);
+    print.append(picture,caption);
+    mountPoint.append(top,print,bottom);
     draw(anchor);
   }
   return {mount};
@@ -4656,7 +4872,8 @@ const fieldSketch = (() => {
   const views={
     qingdao:[
       ()=>sun(250,67,26)+hills()+skyline(260,112,.48)+tide()+pavilion()+sail(311,127,.68)+gulls(186,25,.9)+gulls(337,67,.48),
-      ()=>sun(94,68,30)+hills()+tide()+lightHouse()+sail(101,124,1.13)+sail(70,117,.48)+gulls(274,30)+gulls(141,53,.5)
+      ()=>sun(94,68,30)+hills()+tide()+lightHouse()+sail(101,124,1.13)+sail(70,117,.48)+gulls(274,30)+gulls(141,53,.5),
+      ()=>sun(216,81,32,rose)+peaks()+hills()+skyline(55,112,.55)+tide()+sail(268,122,1.03)+sail(308,118,.5)+gulls(70,26,.9)+gulls(332,66,.45)
     ],
     dalian:[
       ()=>sun(197,51,22)+hills()+tide()+bridge()+gulls(308,20,.77)+
@@ -4678,7 +4895,8 @@ const fieldSketch = (() => {
       ()=>sun(198,52,26)+peaks()+hills(green)+tide()+huizhou(93,110,.83)+huizhou(160,113,1.21)+huizhou(266,112,.66)+gulls(54,45,.6)+skiff(260,127,.62),
       ()=>sun(78,66,27)+peaks()+hills(green)+tide()+huizhou(275,110,.69)+
         line('M75 113Q91 98 113 103Q165 42 222 103L257 110H195C192 75 146 75 142 111L111 110Z',ink,1.6,1,'#bdc8b8')+
-        line('M100 102Q162 33 235 102M137 109Q164 48 199 106M151 73L155 79M192 77L188 83M176 70L174 77M170 68V78M124 93L133 101M211 91L207 99',ink,1.25)+skiff(119,127,.87)+gulls(210,32,.62)
+        line('M100 102Q162 33 235 102M137 109Q164 48 199 106M151 73L155 79M192 77L188 83M176 70L174 77M170 68V78M124 93L133 101M211 91L207 99',ink,1.25)+skiff(119,127,.87)+gulls(210,32,.62),
+      ()=>sun(147,61,26)+peaks()+hills(green)+huizhou(50,111,.59)+huizhou(242,111,.87)+huizhou(185,111,1.1)+huizhou(137,112,.78)+huizhou(97,113,.74)+tide()+skiff(300,127,.53)+gulls(324,46,.78)
     ]
   };
   function landscape(city,part){
@@ -4863,6 +5081,29 @@ const fieldSketch = (() => {
     const frame=$('.print',mount);
     const id=Number(mount.dataset.photo);
     const n=city.photos.indexOf(findPhoto(id));
+    if(mount.closest('.album-end')){
+      frame.dataset.fastener='frame';
+      adorn(frame,'print-stock','');
+      const wood={dalian:'oak',chongqing:'walnut',tianjin:'casement',huangshan:'elm',qingdao:'pine'}[city.key];
+      const stud='<b class="metal"></b>',screw='<b class="metal slotted"></b>';
+      const corners=inner=>['nw','ne','sw','se'].map(dir=>'<span class="corner '+dir+'">'+inner+'</span>').join('');
+      const fixings=wood==='oak'?stud+stud:wood==='walnut'?corners(screw.repeat(3)):wood==='casement'?'<span class="hinge upper"></span><span class="hinge lower"></span><span class="window-pull">'+screw+screw+'</span>':wood==='elm'?corners(''):'';
+      const rails=['west','east','north','south'].map(side=>'<i class="grain-'+side+'"></i>').join('');
+      adorn(frame,'wood-frame '+wood,rails+fixings,'beforeend');
+      if(wood==='pine'){
+        const strand='<svg viewBox="0 0 600 100" preserveAspectRatio="none">'+
+          ['strand','flax','twist','fibre'].map(c=>'<path class="'+c+'" d="M0 100 Q127 62 294 5 Q300 3.3 306 5 Q468 62 600 100"/>').join('')+'</svg>';
+        adorn(frame,'frame-cord',strand+screw+'<b class="metal pivot"></b>'+screw,'beforeend');
+      }
+      const ink=townInk[city.key];
+      const doodle=line('M3 18C19 26 32 6 45 13S39 28 49 17L58 10',ink,1.8)+tint('M55 11Q50 2 59 5Q71-1 63 12L58 17Z',red,.93);
+      $('.write-note',frame).insertAdjacentHTML('beforebegin',image('pasting ink-finish','0 0 74 32',doodle));
+      const surround=mount.parentElement;
+      adorn(surround,'end-stamp',postage(city,part));
+      adorn(surround,'end-trail',flight(ink,city.key==='dalian'||city.key==='qingdao'));
+      adorn(surround,'end-sprig',twig(city));
+      return;
+    }
     const special={4178:'corners',4335:'pin',503:'pin',508:'band',603:'band',611:'pin',703:'corners',708:'pin',801:'band',807:'corners'};
     const style=special[id]||['pin','band','corners','pin','band','pin','corners','pin'][(position+part*3)%8];
     frame.dataset.fastener=style;
@@ -4959,7 +5200,7 @@ const photoStock=(()=>{
       frame.dataset.patina=['cream','ivory','oat','ivory','cream'][Number(id)%5];
       // 保留多数相纸平整，少数相纸在左下或右下对折一个小三角。
       const edge=['right','','left','','','right','','','left','',''][(i+Math.floor(Number(id)/100))%11];
-      if(edge)frame.dataset.curl=edge;
+      if(edge&&frame.dataset.fastener!=='frame')frame.dataset.curl=edge;
     });
   }
   return {mount};
@@ -5092,7 +5333,7 @@ const almanac=(()=>{
     let nextMotif=0;
     articles.forEach((chapter,index)=>{
       const intro=$('.intro',chapter);
-      if(intro&&!intro.closest('.closing')){
+      if(intro){
         const dates=$('time',intro).textContent.split(' ');
         const date=dates[0];
         intro.classList.toggle('date-range',dates.length>1);
