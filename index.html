@@ -787,18 +787,50 @@ body.in-cinema{overflow:hidden}
 }
 #prologue .skip-film svg{width:31px;height:31px;color:#ffe9c4}
 #prologue .skip-film:hover{color:#ffe0aa}
-#prologue .watch{background:radial-gradient(ellipse at 50% 52%,#345264 0%,#0c2337dc 47%,#071524ad 78%,#030c1b99)}
+#prologue .watch{background:linear-gradient(122deg,#dedacf,#f1e9da 50%,#b4c3c5)}
 #prologue .plot{
-  position:absolute;top:49%;left:50%;width:var(--chart);aspect-ratio:1050/849;
-  translate:-50% -50%;will-change:contents;
+ position:absolute;width:min(138vw,221svh);height:auto;aspect-ratio:2770/1900;top:50%;left:50%;translate:-50% -50%;
+ -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect;pointer-events:none
 }
-#prologue .plot>svg,#prologue .relief{position:absolute;inset:0;width:100%;height:100%}
-#prologue .relief{filter:drop-shadow(0 4px 14px #010c19b3);transform:translateZ(0)}
-#prologue .plot .dial{
-  width:151%;height:auto;inset:50% auto auto 50%;translate:-50% -50%;opacity:.66;
+@media(min-aspect-ratio:13/10){
+ #prologue .plot {top:54.3%}
 }
-#prologue .waypoint text{font:600 31px var(--serif);fill:#182f40;letter-spacing:3px;paint-order:stroke;stroke:#fff8e7;stroke-width:6px;stroke-linejoin:round}
-#prologue .waypoint circle{transform-box:fill-box;transform-origin:center}
+#prologue .plot .relief,#prologue .land-tile .sculpture{
+ position:absolute;inset:0;width:100%;height:100%;filter:none;object-fit:fill
+}
+#prologue .land-tile,#prologue .land-tile img{position:absolute;display:block;max-width:none}
+#prologue .land-tile img.sculpture{filter:drop-shadow(1px 1px 2px #1b40553a)}
+#prologue .land-tile .surface{position:absolute;inset:0;mask-image:var(--mould);mask-repeat:no-repeat;mask-size:100% 100%}
+#prologue .wisps{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 26% 20% at 21% 34%,#fffefa4a,#fff7ec1a 59%,transparent 83%),
+ radial-gradient(ellipse 19% 22% at 72% 68%,#fbfaf04d,#fffaef10 71%,transparent 82%),
+ radial-gradient(ellipse 18% 13% at 53% 55%,#fffbee63,transparent 95%)}
+#prologue .itinerary .stop text{fill:#a82a14;stroke:#a82a14;stroke-linejoin:round;paint-order:stroke fill;
+ text-shadow:0 2px 0 #f6edd2,1px 0 4px #fff8df,0 -2px 4px #fff5df,2px 3px 5px #3d221477}
+#prologue .itinerary .stop .title-zh{font:700 64px "STSong","Songti SC","SimSun",serif;letter-spacing:10px;stroke-width:2.9px}
+#prologue .itinerary .stop .title-latin{font:600 25px "Century Gothic","Trebuchet MS",Arial,sans-serif;letter-spacing:1.9px;stroke-width:.6px;white-space:pre}
+#prologue .skip-film{color:#fffbef;text-shadow:0 1px 4px #000d}
+#prologue .skip-film svg{border-radius:50%;background-color:#09233348}
+@media(max-aspect-ratio:13/10){
+ #prologue .plot{width:155vw}
+ #prologue .watch{background:linear-gradient(120deg,#dfdbce,#f1e9de 47%,#c9c9be 62%,#b5c7cb)}
+ #prologue .itinerary .stop .title-zh{font-size:72px}
+ #prologue .itinerary .stop .title-latin{font-size:29px}
+}
+@media(max-aspect-ratio:3/4){
+ #prologue .plot{width:159vw;left:50%}
+ #prologue .itinerary .stop .title-zh{font-size:83px;stroke-width:3.6px}
+ #prologue .itinerary .stop .title-latin{font-size:37px;letter-spacing:1px;stroke-width:.8px}
+}
+@media(max-aspect-ratio:4/5){
+ #prologue .watch:before{content:"";position:absolute;inset:0;background:var(--paper-map) left top/auto 135% no-repeat;opacity:.48}
+}
+@media(max-width:500px){
+ #prologue .itinerary .stop .title-zh{font-size:77px}
+ #prologue .itinerary .stop .title-latin{font-size:35px}
+}
+#prologue .plot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* 保留胶片上下两排齿孔，中央画面呈现原色。 */
 #prologue .projector{opacity:0;background:radial-gradient(ellipse,#20394b,#0e1e2d 60%,#071320)}
 #prologue .projector:after{
@@ -2020,17 +2052,17 @@ main[data-stock] .day+.day,.closing-spreads{border-top-style:dashed;border-color
     <div class="sky-title"><span>山海之间</span><small>HERSTORY</small></div>
     <div class="watch"></div>
     <div class="plot">
-      <svg class="dial" viewBox="-760 -760 1520 1520" fill="none" stroke="#ffdda1" stroke-width="1">
-        <circle r="553" opacity=".52" stroke-dasharray="1.6 8.05" stroke-width="8"/>
-        <circle r="557" opacity=".82" stroke-dasharray="1.5 47.11" stroke-width="19"/>
-        <circle r="541" opacity=".5"/><circle r="670" opacity=".32"/>
-        <path d="M-750 0H750M0-750V750" opacity=".44" stroke-dasharray="3 5"/>
-        <ellipse rx="489" ry="668" opacity=".24" transform="rotate(48)"/>
-        <ellipse rx="630" ry="377" opacity=".38" transform="rotate(-32)"/>
-        <g fill="#ffe7bf" stroke="none"><path d="M-576 0l-14-5v10zM576 0l14-5v10zM0-576l5-14h-10zM0 576l5 14h-10z"/></g>
-      </svg>
-      <svg class="itinerary" viewBox="0 0 1050 849">
-        <path class="drawing" pathLength="1" stroke="#a15531" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1" fill="none"/>
+      <img class="relief" alt="" src="images/intro/terrain.webp" decoding="async"><div class="land-tile" style="left:26.89531%;top:57.58789%;width:12.84585%;height:16.31579%"><img class="ground-shade" alt="" style="left:-15.73785%;top:-23.22581%;width:137.47295%;height:143.01290%" src="images/intro/shade-1.webp" decoding="async"><div class="surface"><img alt="" class="sculpture" src="images/intro/land-1.webp" decoding="async"></div></div><div class="land-tile" style="left:51.77509%;top:49.12263%;width:12.39458%;height:20.08789%"><img class="ground-shade" alt="" style="left:-16.31084%;top:-18.86446%;width:138.83727%;height:134.93594%" src="images/intro/shade-2.webp" decoding="async"><div class="surface"><img alt="" class="sculpture" src="images/intro/land-2.webp" decoding="async"></div></div><div class="land-tile" style="left:51.59458%;top:35.65789%;width:20.06606%;height:14.95632%"><img class="ground-shade" alt="" style="left:-10.07502%;top:-25.33695%;width:123.98935%;height:146.92262%" src="images/intro/shade-3.webp" decoding="async"><div class="surface"><img alt="" class="sculpture" src="images/intro/land-3.webp" decoding="async"></div></div><div class="land-tile" style="left:61.70289%;top:17.54368%;width:17.44874%;height:17.32474%"><img class="ground-shade" alt="" style="left:-11.58629%;top:-21.87320%;width:127.58778%;height:140.50794%" src="images/intro/shade-4.webp" decoding="async"><div class="surface"><img alt="" class="sculpture" src="images/intro/land-4.webp" decoding="async"></div></div><div class="land-tile" style="left:56.37798%;top:28.72789%;width:3.45957%;height:6.75421%"><img class="ground-shade" alt="" style="left:-58.43682%;top:-56.10535%;width:239.14223%;height:203.90400%" src="images/intro/shade-5.webp" decoding="async"><div class="surface"><img alt="" class="sculpture" src="images/intro/land-5.webp" decoding="async"></div></div><div class="wisps"></div><svg class="itinerary" viewBox="0 0 2770 1900">
+        <defs>
+          <mask id="route-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="2770" height="1900">
+            <path class="drawing" pathLength="1" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-dasharray="1" fill="none"/>
+          </mask>
+        </defs>
+        <g class="ink-route" mask="url(#route-reveal)" fill="none" stroke-linecap="round" stroke-dasharray="7.8 10.6">
+          <path stroke="#fffaf0" stroke-width="9.8"/>
+          <path stroke="#1c5365" stroke-width="5.4"/>
+        </g>
+
         <g class="waypoints"></g>
       </svg>
     </div>
@@ -2946,22 +2978,39 @@ function meteors(){
     play('.watch',2830+linger,740,[{opacity:0},{opacity:1}],smooth);
     play('.night',filmAt+550,190,[{opacity:1},{opacity:0}]);
   }
-  // 复用主页上的地形底图、原路线及标记位置。SVG 和照片共用一套城市顺序。
+  // 使用独立的片头地形，SVG 和照片共用一套城市顺序。
   function chart(){
-    const relief=page.querySelector('.china').cloneNode();
-    relief.className='relief';relief.alt='';
-    one('.itinerary').before(relief);
-    // 共用的底图异步解码，播放与音乐不用等它。
-    relief.decode().catch(()=>{});
-    const route=one('.drawing'), path=page.querySelector('.thread').getAttribute('d');
+    // 弧线、标注与底图共用同一套近垂直俯视投影。保留首页独立的全国地图。
+    const tiles=Array.from(root.querySelectorAll('.land-tile'));
+    const relief=one('.relief');
+    // 单文件用已解码的媒体地址，站点复用同一份 WebP 做遮罩。
+    for(const rock of root.querySelectorAll(".sculpture")){
+      // 直接打开解压包时，浏览器限制本地文件遮罩。此时保留浮雕本身的透明边缘。
+      if(rock.src.startsWith("file:"))continue;
+      rock.parentElement.style.setProperty("--mould",'url("'+rock.src+'")');
+    }
+    one(".watch").style.setProperty("--paper-map",'url("'+media("images/intro/paper.webp")+'")');
+    const chartReady=[relief,...root.querySelectorAll('.land-tile img')];
+    for(const img of chartReady)img.decode().catch(()=>{});
+    const xy=[[836,1292],[1683,1282],[1822,836],[1905,642],[1596,627]];
+    const center=[[704,1224],[1784,1363],[1986,849],[2068,616],[1427,597]];
+    const pinyin=['chong  qing','huang  shan','qing  dao','da  lian','tian  jin'];
+    const route=one('.drawing'),path='M836 1292Q1235 985 1683 1282Q1796 1082 1822 836Q1896 757 1905 642Q1763 514 1596 627';
     route.setAttribute('d',path);
+    for(let i=0;i<tiles.length;i++){
+      const tile=tiles[i],rock=tile.querySelector('.sculpture'),shadow=tile.querySelector('.ground-shade');
+      const at=routeAt+arrivals[i]-351;
+      play(rock,at,531,[{opacity:0,transform:'translate3d(0,4%,0)'},{offset:.29,opacity:.94},{opacity:1,transform:'translate3d(0,0%,0)'}],smooth);
+      play(shadow,at+45,580,[{opacity:0,transform:'translate(-1%,1.3%)'},{opacity:1,transform:'translate(0%,0%)'}],slow);
+    }
+    play('.wisps',mapAt,4300,[{transform:'translate3d(-3%,1%,0)'},{transform:'translate3d(4%,-3%,0)'}]);
+
     const mapLength=filmAt+500-mapAt;
     play('.plot',mapAt,mapLength,[
       {opacity:prepaint,transform:'scale(.49)',easing:smooth},
       {offset:.23,opacity:1,transform:'scale(.94)'},
       {offset:.843,opacity:1,transform:'scale(1.035)',easing:'ease-in'},
       {opacity:0,transform:'scale(1.35) translate(-6%,-1%)'}]);
-    play('.dial',mapAt,mapLength,[{transform:'rotate(-26deg)'},{transform:'rotate(5deg)'}],'ease-out');
     // 原路径中每段二次曲线对应一站。按路径长度分配描线进度，让地名随笔尖出现。
     const segments=path.split('Q'), measure=route.cloneNode();
     const length=route.getTotalLength(), travel=arrivals.at(-1);
@@ -2971,25 +3020,23 @@ function meteors(){
         easing:'cubic-bezier(.31,.09,.62,.96)'};
     });
     play(route,routeAt,travel,tracing);
-    const pins=Array.from(page.querySelectorAll('.destination'));
-    const points=shots.map(([id],i)=>{
+    // 航线的两层描边共用同一条路径。
+    for(const ink of root.querySelectorAll('.ink-route path'))ink.setAttribute('d',path);
+    const labels=shots.map(([id],i)=>{
       const city=journeys.find(c=>frames[c.key].some(frame=>frame[0]===id));
-      const pin=pins.find(el=>el.dataset.city===city.key);
-      const X=parseFloat(pin.style.getPropertyValue('--x'))*10.5;
-      const Y=parseFloat(pin.style.getPropertyValue('--y'))*8.49;
-      const [dx,dy]=[[-30,22],[36,19],[40,12],[26,-35],[-28,-28]][i];
-      return '<g class="waypoint" transform="translate('+X+' '+Y+')">'+
-        '<circle r="24" fill="none" stroke="#f49535" stroke-width="4"/>'+
-        '<circle r="13" fill="#a45228" stroke="#fff1c6" stroke-width="4"/>'+
-        '<circle r="4" fill="#fff6d9"/><text x="'+dx+'" y="'+(dy+10)+'" text-anchor="'+(dx<0?'end':'start')+'">'+city.name+'</text></g>';
+      const [x,y]=xy[i],[u,v]=center[i];
+      return '<g class="stop" transform="translate('+x+' '+y+')"><g class="arrive">'+
+        '<circle r="13" fill="#fbf4e9" stroke="#683d2d" stroke-width="2.6"/>'+
+        '<circle r="7.5" fill="#ab3019"/>'+
+        '<g transform="translate('+(u-x)+' '+(v-y)+') scale(1 .96)" text-anchor="middle">'+
+        '<text class="title-zh" y="0">'+city.name+'</text><text class="title-latin" y="41">'+pinyin[i]+'</text></g></g></g>';
     });
-    one('.waypoints').innerHTML=points.join('');
-    root.querySelectorAll('.waypoint').forEach((g,i)=>{
-      const at=routeAt+arrivals[i]-85;
-      play(g,at,220,[{opacity:0},{opacity:1}]);
-      play(g.firstElementChild,at,860,[{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(2.1)'}],slow);
+    one('.waypoints').innerHTML=labels.join('');
+    root.querySelectorAll('.stop .arrive').forEach((g,i)=>{
+      play(g,routeAt+arrivals[i]-85,220,[{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0px)'}],slow);
     });
   }
+
   function film(photos){
     if(!photos.length || !portrait.naturalWidth)return;
     const spool=one('.spool');
